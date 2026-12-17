@@ -1,0 +1,51 @@
+// Dev container for a Linux host (Ubuntu etc.) running Docker Engine.
+{
+  "name": "Godot .NET (Linux host)",
+  "build": {
+    "dockerfile": "../Dockerfile"
+  },
+  "remoteUser": "dev",
+  // Runs on the HOST before the container starts: allow your own user's
+  // processes (which is what the container's "dev" user looks like to the
+  // host) to open windows on your display.
+  "initializeCommand": "xhost +SI:localuser:$(id -un) || true",
+  "runArgs": [
+    // GPU for Intel / AMD graphics.
+    "--ipc=host",
+    "--device=/dev/dri",
+    // Need to find out the ones below using `getent group render video`
+    "--group-add=110",
+    "--group-add=44"
+    // NVIDIA instead: install the NVIDIA Container Toolkit on the host,
+    // remove the line above and use:
+    // "--gpus=all"
+  ],
+  "containerEnv": {
+    // Which display to draw on (copied from the host, usually ":0" or ":1").
+    "DISPLAY": "${localEnv:DISPLAY}",
+    // Where the sound server socket is mounted (see mounts below).
+    "PULSE_SERVER": "unix:/tmp/pulse-native"
+    // NVIDIA only:
+    // "NVIDIA_DRIVER_CAPABILITIES": "all"
+  },
+  "mounts": [
+    // Display: the socket your desktop's X server listens on.
+    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
+    // Audio: the PulseAudio/PipeWire socket. Delete this line and
+    // PULSE_SERVER above if the container fails to start because of it.
+    "source=${localEnv:XDG_RUNTIME_DIR}/pulse/native,target=/tmp/pulse-native,type=bind",
+    // Things that should survive a container rebuild:
+    "source=godot-config,target=/home/dev/.config/godot,type=volume",
+    "source=godot-data,target=/home/dev/.local/share/godot,type=volume",
+    "source=godot-cache,target=/home/dev/.cache/godot,type=volume",
+    "source=godot-nuget,target=/home/dev/.nuget/packages,type=volume"
+  ],
+  "postCreateCommand": "godot --version && dotnet --version",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp"
+      ]
+    }
+  }
+}
