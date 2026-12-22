@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c73ogy5or50nr"]
+
+[ext_resource type="Texture2D" uid="uid://ddmjf0imnottw" path="res://assets/Dice.png" id="1_4fys5"]
+[ext_resource type="Script" uid="uid://dfpsbdcl5acp0" path="res://scenes/dice/Dice.cs" id="1_fvt51"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sul5r"]
+radius = 36.05551
+
+[node name="Dice" type="Area2D" unique_id=353830013 node_paths=PackedStringArray("_sprite")]
+script = ExtResource("1_fvt51")
+_sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=708847552]
+position = Vector2(0, 37)
+texture = ExtResource("1_4fys5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=631856990]
+position = Vector2(0, 37)
+shape = SubResource("CircleShape2D_sul5r")

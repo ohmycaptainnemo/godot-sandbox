@@ -10,6 +10,7 @@ FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}-noble
 ARG GODOT_VERSION=4.8
 ARG GODOT_RELEASE=stable
 
+ENV NUGET_XMLDOC_MODE=none
 # 1. System libraries. Godot is one self-contained binary, but it loads the
 #    host's windowing, graphics and audio libraries at runtime, and a bare
 #    server image has none of them.

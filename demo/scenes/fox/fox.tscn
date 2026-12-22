@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cddmrl7lbpw3t"]
+
+[ext_resource type="Texture2D" uid="uid://coi4gtc0d4hk3" path="res://assets/Fox.png" id="1_cmr24"]
+[ext_resource type="Script" uid="uid://cwryowa04pjj0" path="res://scenes/fox/Fox.cs" id="1_jaa0m"]
+[ext_resource type="AudioStream" uid="uid://of8qp3cp57qa" path="res://assets/eating.wav" id="2_jaa0m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_46bbx"]
+size = Vector2(107, 10)
+
+[node name="Fox" type="Area2D" unique_id=1551793633 node_paths=PackedStringArray("_sprite", "_EatSound")]
+z_index = 8
+script = ExtResource("1_jaa0m")
+_sprite = NodePath("Sprite2D")
+_EatSound = NodePath("EatSound")
+_speed = 300.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1560568309]
+texture = ExtResource("1_cmr24")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2083958686]
+position = Vector2(-0.5, 32)
+shape = SubResource("RectangleShape2D_46bbx")
+
+[node name="EatSound" type="AudioStreamPlayer2D" parent="." unique_id=359580221]
+stream = ExtResource("2_jaa0m")
+volume_db = -14.0

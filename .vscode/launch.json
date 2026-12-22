@@ -8,8 +8,11 @@
       "request": "launch",
       "preLaunchTask": "build",
       "program": "/opt/godot/godot",
-      "args": ["--path", "${workspaceFolder}"],
-      "cwd": "${workspaceFolder}",
+      "args": [
+        "--path",
+        "${workspaceFolder}/demo"
+      ],
+      "cwd": "${workspaceFolder}/demo",
       "stopAtEntry": false
     }
   ]

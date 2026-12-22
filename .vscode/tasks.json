@@ -6,19 +6,33 @@
       "label": "build",
       "type": "process",
       "command": "dotnet",
-      "args": ["build"],
+      "args": [
+        "build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/demo"
+      },
       "problemMatcher": "$msCompile",
-      "group": { "kind": "build", "isDefault": true }
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
     },
     {
       // Open the Godot editor window for this project.
       "label": "godot: open editor",
       "type": "process",
       "command": "godot",
-      "args": ["--editor", "--path", "${workspaceFolder}"],
+      "args": [
+        "--editor",
+        "--path",
+        "${workspaceFolder}/demo"
+      ],
       "isBackground": true,
       "problemMatcher": [],
-      "presentation": { "reveal": "silent" }
+      "presentation": {
+        "reveal": "silent"
+      }
     }
   ]
 }

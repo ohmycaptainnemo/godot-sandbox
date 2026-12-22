@@ -29,22 +29,19 @@
     // "NVIDIA_DRIVER_CAPABILITIES": "all"
   },
   "mounts": [
-    // Display: the socket your desktop's X server listens on.
     "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
-    // Audio: the PulseAudio/PipeWire socket. Delete this line and
-    // PULSE_SERVER above if the container fails to start because of it.
     "source=${localEnv:XDG_RUNTIME_DIR}/pulse/native,target=/tmp/pulse-native,type=bind",
-    // Things that should survive a container rebuild:
     "source=godot-config,target=/home/dev/.config/godot,type=volume",
     "source=godot-data,target=/home/dev/.local/share/godot,type=volume",
     "source=godot-cache,target=/home/dev/.cache/godot,type=volume",
-    "source=godot-nuget,target=/home/dev/.nuget/packages,type=volume"
+    "source=godot-nuget-docs,target=/home/dev/.nuget/packages,type=volume"
   ],
   "postCreateCommand": "godot --version && dotnet --version",
   "customizations": {
     "vscode": {
       "extensions": [
-        "ms-dotnettools.csharp"
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit"
       ]
     }
   }

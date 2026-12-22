@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ctlpr8foouypt"]
+
+[ext_resource type="Script" uid="uid://boy74bj8varjy" path="res://scenes/reloader/Reloder.cs" id="1_aii0d"]
+
+[node name="Reloder" type="Node" unique_id=214231122]
+process_mode = 3
+script = ExtResource("1_aii0d")

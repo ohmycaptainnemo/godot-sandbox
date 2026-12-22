@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://c7dt8n6rqgnfg"]
+
+[ext_resource type="Script" uid="uid://dy8v2l8xu7iiq" path="res://scenes/game/Game.cs" id="1_0sr1o"]
+[ext_resource type="Texture2D" uid="uid://d3t6vnrg372ng" path="res://assets/GemBg.png" id="1_sul5r"]
+[ext_resource type="PackedScene" uid="uid://c73ogy5or50nr" path="res://scenes/dice/dice.tscn" id="2_7h61r"]
+[ext_resource type="PackedScene" uid="uid://ctlpr8foouypt" path="res://scenes/reloader/reloder.tscn" id="4_kelw5"]
+[ext_resource type="PackedScene" uid="uid://cddmrl7lbpw3t" path="res://scenes/fox/fox.tscn" id="5_lfrn8"]
+[ext_resource type="AudioStream" uid="uid://bd1kt7mosu8sj" path="res://assets/tetris.mp3" id="6_5i0tg"]
+[ext_resource type="FontFile" uid="uid://2ntosodvu1p" path="res://assets/TitanOne-Regular.ttf" id="7_bdhmt"]
+[ext_resource type="AudioStream" uid="uid://iq5uxjmld0vt" path="res://assets/game_over.wav" id="8_87uf6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5i0tg"]
+font = ExtResource("7_bdhmt")
+font_size = 48
+outline_size = 12
+outline_color = Color(0.0234375, 0.0234375, 0.0234375, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bdhmt"]
+font = ExtResource("7_bdhmt")
+font_size = 96
+font_color = Color(1, 0.09019608, 0.41960785, 1)
+outline_size = 12
+outline_color = Color(0.0234375, 0.0234375, 0.0234375, 1)
+
+[node name="Game" type="Node" unique_id=1722334057 node_paths=PackedStringArray("_SpawnTimer", "_ScoreLabel", "_GameOverLabel", "_GameOverSound", "_fox")]
+script = ExtResource("1_0sr1o")
+_DiceScene = ExtResource("2_7h61r")
+_SpawnTimer = NodePath("SpawnTimer")
+_ScoreLabel = NodePath("ScoreLabel")
+_GameOverLabel = NodePath("GameOverLabel")
+_GameOverSound = NodePath("GameOverSound")
+_fox = NodePath("Fox")
+
+[node name="GemBg" type="Sprite2D" parent="." unique_id=62863659]
+position = Vector2(583, 276)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_sul5r")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=857618679]
+wait_time = 2.0
+autostart = true
+
+[node name="Reloder" parent="." unique_id=214231122 instance=ExtResource("4_kelw5")]
+
+[node name="Fox" parent="." unique_id=1551793633 instance=ExtResource("5_lfrn8")]
+position = Vector2(610, 576)
+
+[node name="Background" type="AudioStreamPlayer" parent="." unique_id=853366145]
+stream = ExtResource("6_5i0tg")
+volume_db = -15.0
+autoplay = true
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=723176636]
+z_index = 10
+offset_left = 21.0
+offset_top = 19.0
+offset_right = 61.0
+offset_bottom = 42.0
+text = "0000"
+label_settings = SubResource("LabelSettings_5i0tg")
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=1892800552]
+z_index = 10
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.5
+offset_top = -28.0
+offset_right = 69.5
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "Game Over !"
+label_settings = SubResource("LabelSettings_bdhmt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=1822741865]
+process_mode = 3
+stream = ExtResource("8_87uf6")
+volume_db = -14.0

@@ -2,14 +2,14 @@
 // the WSL filesystem, e.g. ~/games/mygame, not under /mnt/c).
 {
   "name": "Godot .NET (Windows via WSL)",
-  "build": { "dockerfile": "../Dockerfile" },
+  "build": {
+    "dockerfile": "../Dockerfile"
+  },
   "remoteUser": "dev",
-
   "runArgs": [
     // GPU: WSL exposes the Windows graphics card through this device.
     "--device=/dev/dxg"
   ],
-
   "containerEnv": {
     // WSLg (the part of WSL that shows Linux windows on Windows) always
     // serves display :0.
@@ -18,7 +18,6 @@
     // Lets the graphics drivers find WSL's GPU libraries (mounted below).
     "LD_LIBRARY_PATH": "/usr/lib/wsl/lib"
   },
-
   "mounts": [
     // Display and audio sockets provided by WSLg.
     "source=/mnt/wslg/.X11-unix,target=/tmp/.X11-unix,type=bind",
@@ -31,12 +30,13 @@
     "source=godot-cache,target=/home/dev/.cache/godot,type=volume",
     "source=godot-nuget,target=/home/dev/.nuget/packages,type=volume"
   ],
-
   "postCreateCommand": "godot --version && dotnet --version",
-
   "customizations": {
     "vscode": {
-      "extensions": ["ms-dotnettools.csharp"]
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit"
+      ]
     }
   }
 }
