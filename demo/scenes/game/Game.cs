@@ -10,7 +10,7 @@ public partial class Game : Node
 	[Export] private AudioStreamPlayer _GameOverSound;
 	[Export] private Fox _fox;
 
-	private int _score;
+	private readonly ScoreKeeper _score = new ScoreKeeper();
 
 	private void SpawnDice()
 	{
@@ -29,7 +29,7 @@ public partial class Game : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		_score = 0;
+		_score.Reset();
 
 		_GameOverLabel.Hide();
 
@@ -41,8 +41,8 @@ public partial class Game : Node
 
 	private void OnEatendDice()
 	{
-		_score++; // No need to check for overflow, no way anyone will play this game for that long XD
-		_ScoreLabel.Text = _score.ToString("D4");
+		_score.AddPoint();
+		_ScoreLabel.Text = _score.DisplayText;
 
 
 	}

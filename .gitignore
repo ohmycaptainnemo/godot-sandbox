@@ -1,0 +1,10 @@
+# Godot's cache and C# build output (recreated automatically)
+.godot/
+
+# Exported games
+build/
+
+# .NET build output of the test project
+bin/
+obj/
+TestResults/

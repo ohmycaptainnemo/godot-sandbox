@@ -3,8 +3,6 @@ using System;
 
 public partial class Fox : Area2D
 {
-	private const float BUFFER = 50.0f;
-
 	[Signal] public delegate void EatenDiceEventHandler();
 
 	[Export] private Sprite2D _sprite;
@@ -22,12 +20,10 @@ public partial class Fox : Area2D
 	public override void _PhysicsProcess(double delta)
 	{
 		float move = Input.GetAxis("fox_left", "fox_right");
-		Translate(Vector2.Right * move * _speed * (float)delta);
-
 		Rect2 ViewPortRect = GetViewportRect();
 
 		Position = new Vector2(
-			Mathf.Clamp(Position.X, ViewPortRect.Position.X + BUFFER, ViewPortRect.End.X - BUFFER),
+			FoxMovement.NextX(Position.X, move, _speed, (float)delta, ViewPortRect.Position.X, ViewPortRect.End.X),
 			Position.Y
 		);
 
