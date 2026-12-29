@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cddmrl7lbpw3t" path="res://scenes/fox/fox.tscn" id="5_lfrn8"]
 [ext_resource type="AudioStream" uid="uid://bd1kt7mosu8sj" path="res://assets/tetris.mp3" id="6_5i0tg"]
 [ext_resource type="FontFile" uid="uid://2ntosodvu1p" path="res://assets/TitanOne-Regular.ttf" id="7_bdhmt"]
-[ext_resource type="AudioStream" uid="uid://iq5uxjmld0vt" path="res://assets/game_over.wav" id="8_87uf6"]
+[ext_resource type="AudioStream" uid="uid://d3oibtnmljn77" path="res://assets/classic_hurt.wav" id="8_87uf6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_5i0tg"]
 font = ExtResource("7_bdhmt")
