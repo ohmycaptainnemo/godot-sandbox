@@ -28,11 +28,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # 2. Godot .NET editor. The binary and its GodotSharp/ folder must stay side
 #    by side, so both live in /opt/godot and the binary is renamed to "godot".
-RUN curl -fsSL -o /tmp/godot.zip \
-      "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-${GODOT_RELEASE}/Godot_v${GODOT_VERSION}-${GODOT_RELEASE}_mono_linux_x86_64.zip" \
+RUN case "$(uname -m)" in \
+      x86_64)  godot_arch=x86_64 ;; \
+      aarch64) godot_arch=arm64 ;; \
+      *) echo "Unsupported CPU: $(uname -m)" >&2; exit 1 ;; \
+    esac \
+    && curl -fsSL -o /tmp/godot.zip \
+      "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-${GODOT_RELEASE}/Godot_v${GODOT_VERSION}-${GODOT_RELEASE}_mono_linux_${godot_arch}.zip" \
     && unzip -q /tmp/godot.zip -d /tmp/godot \
-    && mv /tmp/godot/Godot_v*_mono_linux_x86_64 /opt/godot \
-    && mv /opt/godot/Godot_v*_mono_linux.x86_64 /opt/godot/godot \
+    && mv "/tmp/godot/Godot_v${GODOT_VERSION}-${GODOT_RELEASE}_mono_linux_${godot_arch}" /opt/godot \
+    && mv "/opt/godot/Godot_v${GODOT_VERSION}-${GODOT_RELEASE}_mono_linux.${godot_arch}" /opt/godot/godot \
     && rm -rf /tmp/godot /tmp/godot.zip
 ENV PATH="/opt/godot:${PATH}"
 
